@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  background-color: #0b1116;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+/* Effet de balayage lumineux (shimmer) de gauche à droite sur le texte "Searching" */
+@keyframes led-text-shimmer {
+  0% {
+    background-position: 160% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+.led-shimmer-text {
+  --shimmer-duration: 2.2s;
+  --shimmer-peak: #ffffff;
+  --shimmer-cyan: #00e5ff;
+
+  background-image: linear-gradient(
+    105deg,
+    #6d7882 0%,
+    #6d7882 32%,
+    #9fd7e3 43%,
+    var(--shimmer-peak) 50%,
+    #b7f4ff 55%,
+    #6d7882 67%,
+    #6d7882 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: led-text-shimmer var(--shimmer-duration) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.16));
+}
